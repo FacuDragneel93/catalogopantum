@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<title>Catálogo PANTUM 2026 · Revista A3 abierta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800&display=swap">
+<style>
+/* Revista A4 cerrada = A3 abierta (A3 doblada al medio, abrochada). Cada .page = 1 carilla A4.
+   Cada impresora ocupa un pliego (par + impar). La imposición en hojas A3 la hace imponer.py. */
+@page{size:210mm 297mm;margin:0}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{margin:0;padding:0;background:#8a8a8c}
+body{font-family:Montserrat,system-ui,sans-serif;color:#333;font-size:9pt;line-height:1.3}
+:root{--red:#e5001c;--ink:#333333;--muted:#64656a;--line:#e0e0e1;--chip:#f2f2f2;--slab:#ededee;
+  --l-mono:#1f1f1f;--t-mono:#fff;--l-color:#e5001c;--t-color:#fff;--l-mfp:#64656a;--t-mfp:#fff;--l-cons:#c9c9cc;--t-cons:#333}
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;background:#fff;break-after:page}
+@media screen{
+  /* en pantalla se ven los pliegos abiertos: la tapa sola a la derecha, después de a dos */
+  #out{display:grid;grid-template-columns:210mm 210mm;justify-content:center;row-gap:12mm;padding:10mm 0}
+  #out>.page:first-child{grid-column:2}
+  .page{box-shadow:0 2mm 6mm rgba(0,0,0,.35)}
+  .page:nth-child(even){box-shadow:-1mm 2mm 6mm rgba(0,0,0,.35),inset -4mm 0 4mm -4mm rgba(0,0,0,.18)}
+  .page:nth-child(odd){box-shadow:1mm 2mm 6mm rgba(0,0,0,.35),inset 4mm 0 4mm -4mm rgba(0,0,0,.18)}
+}
+.logo{display:block;aspect-ratio:684/81;background:currentColor;-webkit-mask:url(../pantum-logo.png) center/contain no-repeat;mask:url(../pantum-logo.png) center/contain no-repeat}
+
+/* ---------- cabecera y pie de las páginas interiores ---------- */
+.hd{position:absolute;left:14mm;right:14mm;top:11mm;height:8mm;display:flex;align-items:center;justify-content:space-between;border-bottom:.4mm solid var(--lc)}
+.chip{display:inline-flex;align-items:center;font-weight:800;font-size:7.5pt;letter-spacing:.22em;text-transform:uppercase;background:var(--lc);color:var(--lt);border-radius:1.4mm;padding:1.3mm 2.6mm 1.2mm 2.8mm}
+.hd .logo{width:34mm;color:var(--ink)}
+.hd .sec{font-weight:800;font-size:7.5pt;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.ft{position:absolute;left:14mm;right:14mm;bottom:9mm;display:flex;justify-content:space-between;align-items:center;font-size:7pt;color:var(--muted);letter-spacing:.04em;border-top:.25mm solid var(--line);padding-top:2.2mm}
+.ft b{font-size:10pt;color:var(--ink);font-weight:900}
+.ft .r{color:var(--red);font-weight:700}
+.body{position:absolute;left:14mm;right:14mm;top:24mm;bottom:20mm;display:flex;flex-direction:column}
+
+/* ---------- impresora: página izquierda ---------- */
+.hero{position:relative;flex:1;min-height:90mm;border-radius:4mm;background:linear-gradient(100deg,#ffffff 0%,#f4f4f5 45%,#e0e0e1 100%);overflow:hidden;flex:none}
+.hero img{position:absolute;inset:8mm 12mm;width:calc(100% - 24mm);height:calc(100% - 16mm);object-fit:contain;mix-blend-mode:multiply}
+.hero .bar{position:absolute;left:0;top:0;bottom:0;width:2.4mm;background:var(--lc)}
+.idb{margin-top:6mm}
+.ser2{font-size:8pt;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--red)}
+.code{margin:1mm 0 0;font-size:40pt;font-weight:900;letter-spacing:-.02em;line-height:1;color:var(--ink)}
+.type{margin-top:2mm;font-size:9pt;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--lcx)}
+.sum{margin:3.5mm 0 0;font-size:10pt;line-height:1.42;font-weight:500;color:#45464a}
+.hl{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin-top:5mm}
+.hl div{background:var(--chip);border-radius:2.5mm;padding:3mm 4mm 2.8mm;border-bottom:1.2mm solid var(--lc)}
+.hl b{display:block;font-size:20pt;font-weight:900;line-height:1;color:var(--ink);white-space:nowrap}
+.hl b small{font-size:9pt;font-weight:800;margin-left:1mm}
+.hl span{display:block;margin-top:1.4mm;font-size:6.8pt;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.dest{margin-top:5mm}
+.lbl{font-size:7.5pt;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);margin-bottom:2mm;display:flex;align-items:center;gap:2mm}
+.lbl::before{content:"";width:2.6mm;height:2.6mm;border-radius:.7mm;background:var(--red)}
+.dest ul{margin:0;padding:0;list-style:none;columns:2;column-gap:6mm}
+.dest li{break-inside:avoid;display:flex;gap:2mm;align-items:baseline;font-size:9pt;font-weight:600;padding:1.1mm 0;border-bottom:.25mm dotted #cfcfd2}
+.dest li::before{content:"";flex:none;width:2.2mm;height:1.2mm;border-left:.5mm solid var(--red);border-bottom:.5mm solid var(--red);transform:translateY(-.6mm) rotate(-45deg)}
+
+/* ---------- impresora: página derecha ---------- */
+.thumbs{display:grid;grid-template-columns:repeat(var(--nt),1fr);gap:3mm;flex:none}
+.thumbs div{aspect-ratio:1;border:.3mm solid var(--line);border-radius:2.5mm;overflow:hidden;background:#fff}
+.thumbs img{width:100%;height:100%;object-fit:contain}
+.fit{flex:1;min-height:0;overflow:hidden;margin-top:5mm}
+.zw{display:flow-root;width:calc(var(--w) / var(--z,1));zoom:var(--z,1)}
+.specs{columns:2;column-gap:7mm;font-size:7.6pt;line-height:1.28;margin:0}
+.gl{font-size:7.4pt;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--lcx);padding:2.2mm 0 1mm;break-after:avoid;border-bottom:.35mm solid var(--lc)}
+.specs .gl:first-child{padding-top:0}
+.rw{display:grid;grid-template-columns:38% minmax(0,1fr);gap:2mm;padding:.75mm 0;border-bottom:.2mm dotted #d3d3d6;break-inside:avoid}
+.rw dt{color:var(--muted);font-weight:500}
+.rw dd{margin:0;font-weight:600;color:var(--ink)}
+.cons{flex:none;margin-top:5mm;background:var(--chip);border-radius:3mm;padding:4mm 4.5mm}
+.cons .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm}
+.cc{display:flex;gap:2.2mm;align-items:center;background:#fff;border-radius:2mm;padding:1.6mm;min-width:0}
+.cc img{width:13mm;height:13mm;object-fit:contain;flex:none}
+.cc b{display:block;font-size:8pt;font-weight:900;color:var(--ink);line-height:1.1}
+.cc span{display:block;font-size:6.2pt;font-weight:600;color:var(--muted);line-height:1.2;margin-top:.5mm}
+.skuline{margin-top:3mm;display:flex;gap:3mm;align-items:baseline;font-size:8pt}
+.skuline b{font-size:6.8pt;font-weight:800;letter-spacing:.16em;color:var(--muted)}
+.skuline span{font-weight:800;color:var(--ink)}
+.skuline em{font-style:normal;color:var(--muted);font-weight:500;margin-left:auto;font-size:7pt}
+
+/* ---------- consumibles ---------- */
+.ctitle{flex:none;margin-bottom:3mm}
+.ctitle h2{margin:0;font-size:20pt;font-weight:900;letter-spacing:-.01em;color:var(--ink);line-height:1.05}
+.ctitle p{margin:1.5mm 0 0;font-size:9pt;color:#45464a;font-weight:500}
+.citems{flex:1;min-height:0;display:flex;flex-direction:column;gap:4mm}
+.ci{flex:1;min-height:0;display:grid;grid-template-columns:46mm 1fr;gap:5mm;border-top:.35mm solid var(--line);padding-top:4mm}
+.ci:first-child{border-top:0;padding-top:0}
+.ci .ph{width:46mm;height:46mm;border-radius:3mm;background:linear-gradient(100deg,#ffffff 0%,#f4f4f5 45%,#e0e0e1 100%);display:grid;place-items:center;overflow:hidden}
+.ci .ph img{width:88%;height:88%;object-fit:contain;mix-blend-mode:multiply}
+.ci .fit{margin-top:0}
+.ci .code{font-size:20pt}
+.ci .type{font-size:7.4pt;margin-top:1.2mm}
+.ci .sum{font-size:8pt;margin-top:1.8mm;line-height:1.35}
+.ci .hl{gap:2mm;margin-top:2.5mm}
+.ci .hl div{padding:1.6mm 2.4mm 1.5mm;border-bottom-width:.9mm}
+.ci .hl b{font-size:11.5pt}.ci .hl b small{font-size:6.5pt}
+.ci .hl span{font-size:5.6pt;margin-top:.8mm}
+.ci .specs{columns:2;column-gap:5mm;font-size:7pt;margin-top:2.5mm}
+.ci .gl{font-size:6.6pt;padding-top:1.6mm}
+.ci .rw{grid-template-columns:36% minmax(0,1fr)}
+.sku{margin-top:2.2mm;display:flex;flex-wrap:wrap;gap:1mm 3.5mm;font-size:7pt;align-items:center}
+.sku>b{font-size:6.2pt;font-weight:800;letter-spacing:.16em;color:var(--muted)}
+.sku span{font-weight:800;color:var(--ink);display:inline-flex;align-items:center;gap:1mm}
+.sku em{font-style:normal;color:var(--muted);font-weight:500}
+.sku i{width:2.4mm;height:2.4mm;border-radius:50%;background:var(--d);border:.2mm solid rgba(0,0,0,.15)}
+
+/* ---------- tapa ---------- */
+.cover .band{position:absolute;left:0;right:0;top:0;height:3.5mm;background:var(--red)}
+.cover .logo{position:absolute;left:16mm;top:22mm;width:78mm;color:var(--ink)}
+.cover .kick{position:absolute;right:16mm;top:23mm;text-align:right;font-size:8pt;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+.cover .kick b{display:block;font-size:18pt;letter-spacing:.06em;color:var(--red);margin-top:1mm}
+.cover h1{position:absolute;left:16mm;right:16mm;top:52mm;margin:0;font-size:34pt;line-height:1.02;font-weight:900;letter-spacing:-.02em;color:var(--ink)}
+.cover h1 em{font-style:normal;color:var(--red)}
+.cover .lead{position:absolute;left:16mm;width:120mm;top:96mm;margin:0;font-size:10.5pt;line-height:1.45;font-weight:500;color:#45464a}
+.cover .slab{position:absolute;left:0;right:0;top:122mm;height:112mm;background:linear-gradient(100deg,#ffffff 0%,#f4f4f5 45%,#e0e0e1 100%)}
+.cover .slab img{position:absolute;left:12mm;right:12mm;top:8mm;bottom:6mm;width:calc(100% - 24mm);height:calc(100% - 14mm);object-fit:contain}
+.cover .idx{position:absolute;left:16mm;right:16mm;top:242mm;display:grid;grid-template-columns:1fr 1fr;gap:0 8mm}
+.cover .idx div{display:flex;align-items:center;gap:2mm;font-size:8.5pt;font-weight:700;padding:1.2mm 0;border-bottom:.25mm dotted #c9c9cc}
+.cover .idx i{width:2.6mm;height:2.6mm;border-radius:.7mm;background:var(--lc);flex:none}
+.cover .idx em{font-style:normal;font-weight:500;color:var(--muted);font-size:7pt}
+.cover .idx span{flex:1}
+.cover .idx b{font-weight:900}
+.cover .dist{position:absolute;left:16mm;right:16mm;bottom:9mm;display:flex;justify-content:space-between;align-items:center;font-size:7.5pt;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.cover .dist b{color:var(--ink)}
+
+/* ---------- contratapa ---------- */
+.back{background:#333;color:#fff}
+.back .band{position:absolute;left:0;right:0;bottom:0;height:3.5mm;background:var(--red)}
+.back .logo{position:absolute;left:50%;transform:translateX(-50%);top:60mm;width:90mm;color:#fff}
+.back .inner{position:absolute;left:20mm;right:20mm;top:100mm;text-align:center}
+.back h2{margin:0 0 6mm;font-size:22pt;font-weight:900}
+.back .c{font-size:11pt;font-weight:600;line-height:1.7}
+.back .c b{display:block;font-size:7.5pt;letter-spacing:.26em;text-transform:uppercase;color:#ff6b7c;margin-top:6mm}
+.back .lines{position:absolute;left:20mm;right:20mm;bottom:26mm;display:flex;justify-content:center;gap:2mm}
+.back .lines span{font-size:7pt;font-weight:800;letter-spacing:.2em;text-transform:uppercase;padding:1.6mm 3mm;border-radius:1.6mm;background:var(--lc);color:var(--lt)}
+.back .fine{position:absolute;left:20mm;right:20mm;bottom:14mm;text-align:center;font-size:6.5pt;color:rgba(255,255,255,.6)}
+</style>
+<body>
+<div id="out"></div>
+<script src="../data.js"></script>
+<script src="../media.js"></script>
+<script src="ajustes.js"></script>
+<script>
+const LINES=[{id:"mono",n:"Láser mono"},{id:"color",n:"Láser color"},{id:"mfp",n:"Multifunción"},{id:"cons",n:"Consumibles"}];
+const esc=s=>String(s??"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const lv=l=>`--lc:var(--l-${l});--lt:var(--t-${l});--lcx:${l==="cons"?"var(--muted)":`var(--l-${l})`}`;
+const LN=id=>LINES.find(l=>l.id===id).n;
+const DOT={Negro:"#1f1f1f",Cian:"#00a0e3",Magenta:"#e4007f",Amarillo:"#ffe100"};
+const P=window.GP, GM=window.GM;
+const ord=p=>LINES.findIndex(l=>l.id===p.l);
+const PRN=P.filter(p=>p.l!=="cons").sort((a,b)=>ord(a)-ord(b));
+const CONS=P.filter(p=>p.l==="cons");
+const img=(s,i)=>`img/${s}-${i}.jpg`;
+const FOOT="PANTUM · Catálogo 2026";
+
+const hlHTML=p=>(p.hl||[]).slice(0,3).map(h=>`<div><b>${esc(h[0])}${h[1]?`<small>${esc(h[1])}</small>`:""}</b><span>${esc(h[2])}</span></div>`).join("");
+const specsHTML=p=>(p.g||[]).map(g=>`<div class="gl">${esc(g[0])}</div>`+g[1].map(r=>`<div class="rw"><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join("")).join("");
+const foot=n=>`<div class="ft">${n%2?`<span>${FOOT}</span><span class="r">GTC Ribbon · Distribuidor oficial</span><b>${n}</b>`:`<b>${n}</b><span class="r">GTC Ribbon · Distribuidor oficial</span><span>${FOOT}</span>`}</div>`;
+const head=(l,txt)=>`<div class="hd"><span class="chip">${esc(txt)}</span><span class="logo"></span></div>`;
+// consumibles cuya compatibilidad nombra al modelo
+const compat=p=>CONS.filter(c=>(c.g||[]).some(g=>g[0]==="Compatibilidad"&&g[1].some(r=>r[1].split(/[\s,()]+/).includes(p.c))));
+
+function leftHTML(p,n){
+  return `<section class="page" style="${lv(p.l)}">${head(p.l,LN(p.l))}
+    <div class="body">
+      <div class="hero"><div class="bar"></div><img src="${img(p.s,0)}" alt=""></div>
+      <div class="idb">${p.nm?`<div class="ser2">${esc(p.nm)}</div>`:""}<h2 class="code">${esc(p.c)}</h2><div class="type">${esc(p.t)}</div></div>
+      ${p.sum?`<p class="sum">${esc(p.sum)}</p>`:""}
+      <div class="hl">${hlHTML(p)}</div>
+      ${(p.f||[]).length?`<div class="dest"><div class="lbl">Destacados</div><ul>${p.f.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}
+    </div>${foot(n)}</section>`;
+}
+function rightHTML(p,n){
+  const k=(GM[p.s]||{n:1}).n, th=[];
+  for(let i=1;i<k&&th.length<4;i++) th.push(`<div><img src="${img(p.s,i)}" alt=""></div>`);
+  const cs=compat(p);
+  return `<section class="page" style="${lv(p.l)}"><div class="hd"><span class="sec">Especificaciones · ${esc(p.c)}</span><span class="logo"></span></div>
+    <div class="body">
+      ${th.length?`<div class="thumbs" style="--nt:${th.length}">${th.join("")}</div>`:""}
+      <div class="lbl" style="margin:5mm 0 0">Especificaciones completas</div>
+      <div class="fit" style="margin-top:2.5mm"><div class="zw" style="--w:182mm"><dl class="specs">${specsHTML(p)}</dl></div></div>
+      ${cs.length?`<div class="cons"><div class="lbl">Consumibles y accesorios compatibles</div><div class="grid">${cs.map(c=>`<div class="cc"><img src="${img(c.s,0)}" alt=""><div><b>${esc(c.c)}</b><span>${esc(c.t)}</span></div></div>`).join("")}</div>
+        <div class="skuline"><b>SKU</b>${(p.k||[]).map(x=>`<span>${esc(x[0])}</span>`).join("")}<em>Consultá precios y disponibilidad</em></div></div>`:""}
+    </div>${foot(n)}</section>`;
+}
+function consItem(c){
+  const sku=(c.k||[]).map(k=>`<span>${DOT[k[1]]?`<i style="--d:${DOT[k[1]]}"></i>`:""}${esc(k[0])}${k[1]&&!DOT[k[1]]?` <em>${esc(k[1])}</em>`:""}</span>`).join("");
+  return `<div class="ci"><div class="ph"><img src="${img(c.s,0)}" alt=""></div>
+    <div class="fit"><div class="zw" style="--w:131mm">
+      <div class="type" style="margin:0">${esc(c.t)}</div><h3 class="code" style="margin-top:1mm">${esc(c.c)}</h3>
+      ${c.sum?`<p class="sum">${esc(c.sum)}</p>`:""}
+      <div class="hl">${hlHTML(c)}</div>
+      <dl class="specs">${specsHTML(c)}</dl>
+      ${sku?`<div class="sku"><b>SKU</b>${sku}</div>`:""}
+    </div></div></div>`;
+}
+function consPage(items,n,first){
+  return `<section class="page" style="${lv("cons")}">${head("cons","Consumibles y accesorios")}
+    <div class="body">
+      ${first?`<div class="ctitle"><h2>Consumibles originales</h2><p>Tóners, unidades de imagen y bandejas opcionales para toda la línea.</p></div>`:""}
+      <div class="citems">${items.map(consItem).join("")}</div>
+    </div>${foot(n)}</section>`;
+}
+function coverHTML(idx){
+  return `<section class="page cover"><div class="band"></div>
+    <span class="logo"></span><div class="kick">Catálogo<b>2026</b></div>
+    <h1>Impresoras láser<br>y consumibles <em>originales</em></h1>
+    <p class="lead">Equipos mono, color y multifunción para la oficina, con sus especificaciones completas y los consumibles compatibles de cada modelo.</p>
+    <div class="slab"><img src="../hero.webp" alt=""></div>
+    <div class="idx">${idx.map(x=>`<div style="${lv(x.l)}"><i></i><span>${esc(x.c)} <em>${esc(x.t)}</em></span><b>${x.n}</b></div>`).join("")}</div>
+    <div class="dist"><span>GTC Ribbon · <b>Distribuidor oficial</b></span><span>gtcribbon.com</span></div>
+  </section>`;
+}
+function backHTML(){
+  return `<section class="page back"><span class="logo"></span>
+    <div class="inner"><h2>Consultas y pedidos</h2>
+      <div class="c"><b>GTC Ribbon · Distribuidor oficial Pantum</b>San Roque 3460 (B1702BCL)<br>Ciudadela, Buenos Aires
+      <b>WhatsApp</b>+54 9 11 4477-1886
+      <b>Mail</b>info@gtcribbon.com
+      <b>Web</b>www.gtcribbon.com · gtcshop.com.ar</div></div>
+    <div class="lines">${LINES.map(l=>`<span style="${lv(l.id)}">${l.n}</span>`).join("")}</div>
+    <div class="fine">Imágenes ilustrativas. Especificaciones sujetas a cambios sin previo aviso. Fuente: pantum.com.ar.</div>
+    <div class="band"></div>
+  </section>`;
+}
+
+// cada .fit agranda (o achica) su contenido hasta ocupar el alto disponible
+function fitAll(){
+  for(const f of document.querySelectorAll(".fit")){
+    const zw=f.firstElementChild, H=f.clientHeight;
+    const ok=z=>{zw.style.setProperty("--z",z);return zw.getBoundingClientRect().height<=H;};
+    let a=0.6,b=1.3;
+    if(ok(b)) a=b; else for(let k=0;k<12;k++){const m=(a+b)/2; if(ok(m)) a=m; else b=m;}
+    zw.style.setProperty("--z",Math.floor(a*1000)/1000);
+  }
+}
+function build(){
+  const pages=[], idx=[];
+  let n=2;
+  for(const p of PRN){ idx.push({c:p.c,t:p.t,l:p.l,n}); pages.push(leftHTML(p,n),rightHTML(p,n+1)); n+=2; }
+  const half=Math.ceil(CONS.length/2);
+  idx.push({c:"Consumibles y accesorios",t:"",l:"cons",n});
+  pages.push(consPage(CONS.slice(0,half),n,true),consPage(CONS.slice(half),n+1,false)); n+=2;
+  pages.unshift(coverHTML(idx));
+  pages.push(backHTML());
+  document.getElementById("out").innerHTML=pages.join("");
+  fitAll();
+  document.title=`Catálogo PANTUM 2026 · ${pages.length} páginas`;
+  window.__pages=pages.length; document.body.dataset.ready="1";
+}
+Promise.all(["500","600","700","800","900"].map(w=>document.fonts.load(`normal ${w} 10pt Montserrat`))).catch(()=>{}).then(()=>document.fonts.ready).then(()=>{
+  build();
+  Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))).then(()=>{document.body.dataset.imgs="1"});
+});
+</script>
+</body>
+</html>
