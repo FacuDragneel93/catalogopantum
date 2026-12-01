@@ -9,6 +9,10 @@ PANTUM = r"E:\Dropbox\Nadia-Noel\Imagenes\Productos\Pantum"
 MOD = os.path.join(PANTUM, "Modelos")
 FICHAS = os.path.join(PANTUM, "FICHAS TÉCNICAS")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# fotos de consumibles bajadas de pantum.com.ar (drivers.pantum.com.ar): una carpeta por slug, fuera del repo
+DESCARGAS = os.environ.get("PANTUM_DESCARGAS", r"C:\Users\NICOLA~1\AppData\Local\Temp\claude\387221a16bc34663\8b5d6dc2-e340-4ca1-a50a-1fe32ee4920c\scratchpad\descargas")
+CTL = os.path.join(PANTUM, "Productos Pantum", "Vibrant 20 Series (CP2100, CM2100 series)",
+                   "0 - Product Material Library (General) - Product Pictures, Videos", "Product Images", "Consumables images")
 
 # slug -> lista de fotos (la primera es la de tarjeta). "pdf" = sacar de la ficha técnica.
 FUENTES = {
@@ -18,7 +22,14 @@ FUENTES = {
     "bm5100fdw": [f"BM5100FDW/BM5100FDW {i}.jpg" for i in range(1, 6)],
     "cp2107dw":  [f"CP2107DW/CP2107DW {i}.jpg" for i in range(1, 6)],
     "cm2107adw": ["CM2107ADW/CM2100ADW 1.jpg"] + [f"CM2107ADW/CM2107ADW {i}.jpg" for i in range(2, 6)],
+    # consumibles y accesorios ("web" = carpeta DESCARGAS/<slug>)
+    "ctlb2107":  [os.path.join(CTL, f"{i}.png") for i in (1, 2, 4, 5)],  # la 3 tiene fondo gris
+    "tl5120": "web", "tlb5220": "web", "dl5120": "web", "dlb5220": "web", "pt511h": "web",
 }
+
+def fotos_web(slug):
+    d = os.path.join(DESCARGAS, slug)
+    return [Image.open(os.path.join(d, f)) for f in sorted(os.listdir(d))]
 
 def fotos_pdf(slug):
     d = pymupdf.open(os.path.join(FICHAS, f"Ficha tecnica - Pantum {slug.upper()}.pdf"))
@@ -54,7 +65,7 @@ def cuadro(img, lado, margen=0.06):
 def main():
     gm = {}
     for slug, src in FUENTES.items():
-        imgs = fotos_pdf(slug) if src == "pdf" else [Image.open(os.path.join(MOD, f)) for f in src]
+        imgs = fotos_pdf(slug) if src == "pdf" else fotos_web(slug) if src == "web" else [Image.open(os.path.join(MOD, f)) for f in src]
         dst = os.path.join(ROOT, "m", slug); os.makedirs(dst, exist_ok=True)
         cuadro(imgs[0], 440).save(os.path.join(dst, "c.webp"), quality=86)
         tira = Image.new("RGB", (600 * len(imgs), 600), (255, 255, 255))
