@@ -44,3 +44,12 @@ for slug, src in medios.FUENTES.items():
     for i, im in enumerate(imgs):
         (recortar(im, 1600) if i == 0 else medios.cuadro(recortar(im, 800), 800, margen=0.04)).save(os.path.join(DST, f"{slug}-{i}.jpg"), quality=86)
     print(slug, len(imgs), "fotos", imgs[0].size)
+
+# tapa: foto de ambiente oficial (CM2107ADW en oficina), recortada a A4 vertical a 300 ppp
+TAPA = os.path.join(os.path.dirname(V20), "Using scenario images", "CM2100 Series ADF", "Printer 1.jpg")
+im = Image.open(TAPA).convert("RGB")
+w = round(im.height * 210 / 297); cx = round(im.width * 0.52)
+x0 = max(0, min(im.width - w, cx - w // 2))
+im = im.crop((x0, 0, x0 + w, im.height)).resize((2480, 3508), Image.LANCZOS)
+im.save(os.path.join(DST, "tapa.jpg"), quality=84)
+print("tapa ok")
